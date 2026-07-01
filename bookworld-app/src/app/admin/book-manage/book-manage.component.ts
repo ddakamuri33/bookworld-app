@@ -10,9 +10,12 @@ import { BookService } from '../../services/book.service';
   styleUrl: './book-manage.component.css'
 })
 export class BookManageComponent {
-  books = this.bookService.getBooks();
 
-  constructor(private bookService: BookService) {}
+  books!: ReturnType<BookService['getBooks']>;
+
+  constructor(private bookService: BookService) {
+    this.books = this.bookService.getBooks();
+  }
 
   deleteBook(id: number, title: string) {
     if (confirm(`Delete "${title}" from inventory? This cannot be undone.`)) {

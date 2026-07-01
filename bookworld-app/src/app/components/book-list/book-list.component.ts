@@ -12,13 +12,17 @@ import { CartService } from '../../services/cart.service';
   styleUrl: './book-list.component.css'
 })
 export class BookListComponent {
+
   searchTerm = signal('');
-  books = this.bookService.getBooks();
+
+  books!: ReturnType<BookService['getBooks']>;
 
   filteredBooks = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     const all = this.books();
+
     if (!term) return all;
+
     return all.filter(b =>
       b.title.toLowerCase().includes(term) ||
       b.author.toLowerCase().includes(term) ||
@@ -26,7 +30,12 @@ export class BookListComponent {
     );
   });
 
-  constructor(private bookService: BookService, private cartService: CartService) {}
+  constructor(
+    private bookService: BookService,
+    private cartService: CartService
+  ) {
+    this.books = this.bookService.getBooks();
+  }
 
   onSearchChange(value: string) {
     this.searchTerm.set(value);
@@ -35,7 +44,11 @@ export class BookListComponent {
   addToCart(event: Event, bookId: number) {
     event.preventDefault();
     event.stopPropagation();
+
     const book = this.bookService.getBookById(bookId);
-    if (book) this.cartService.addToCart(book);
+
+    if (book) {
+      this.cartService.addToCart(book);
+    }
   }
 }
