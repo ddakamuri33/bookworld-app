@@ -1,0 +1,18 @@
+.summary {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.row { display: flex; justify-content: space-between; padding: 8px 0; }
+.total { border-top: 2px solid #e8e2d9; font-weight: bold; margin-top: 8px; padding-top: 12px; }
+.confirm-btn { margin-top: 20px; }
+.error-msg { color: #b83b3b; margin-top: 10px; font-size: 14px; }
+.success-box {
+  background: #e8f5e9;
+  padding: 24px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+.success-box button { margin-top: 12px; }

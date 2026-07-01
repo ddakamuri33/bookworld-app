@@ -1,0 +1,21 @@
+.back-link { display: inline-block; margin: 20px 0 10px; color: #6b4226; }
+.book-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.book-form label { display: flex; flex-direction: column; font-size: 13px; color: #555; gap: 6px; }
+.book-form input, .book-form textarea {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.full-width { grid-column: 1 / -1; }
+.error-msg { color: #b83b3b; font-size: 13px; margin: 0; }
+.book-form button { grid-column: 1 / -1; width: fit-content; padding: 10px 24px; }

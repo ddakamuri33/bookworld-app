@@ -1,0 +1,25 @@
+<div class="container">
+  <h2>My Orders</h2>
+
+  @if (orderService.orders().length === 0) {
+    <p>You haven't placed any orders yet. <a routerLink="/">Browse books</a>.</p>
+  } @else {
+    @for (order of orderService.orders(); track order.id) {
+      <div class="order-card">
+        <div class="order-header">
+          <span><strong>Order #{{ order.id }}</strong></span>
+          <span>{{ order.orderDate | date:'medium' }}</span>
+          <span class="total">₹{{ order.totalAmount }}</span>
+        </div>
+        <div class="order-items">
+          @for (item of order.items; track item.book.id) {
+            <div class="item-row">
+              <span>{{ item.book.title }} × {{ item.quantity }}</span>
+              <span>₹{{ item.book.price * item.quantity }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

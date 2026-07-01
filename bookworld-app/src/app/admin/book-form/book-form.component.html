@@ -1,0 +1,46 @@
+<div class="container">
+  <a routerLink="/admin" class="back-link">← Back to Inventory</a>
+  <h2>{{ isEditMode ? 'Edit Book' : 'Add New Book' }}</h2>
+
+  <form class="book-form" (ngSubmit)="save()">
+    <label>
+      Title
+      <input type="text" [(ngModel)]="model.title" name="title" required />
+    </label>
+    <label>
+      Author
+      <input type="text" [(ngModel)]="model.author" name="author" required />
+    </label>
+    <label>
+      Category
+      <input type="text" [(ngModel)]="model.category" name="category" required />
+    </label>
+    <label>
+      Price (₹)
+      <input type="number" [(ngModel)]="model.price" name="price" min="0" required />
+    </label>
+    <label>
+      Publisher
+      <input type="text" [(ngModel)]="model.publisher" name="publisher" />
+    </label>
+    <label>
+      Stock Quantity
+      <input type="number" [(ngModel)]="model.stock" name="stock" min="0" required />
+    </label>
+    <label>
+      Book Image URL
+      <input type="text" [(ngModel)]="model.imageUrl" name="imageUrl" placeholder="https://..." />
+    </label>
+    <label class="full-width">
+      Description
+      <textarea [(ngModel)]="model.description" name="description" rows="4"></textarea>
+    </label>
+
+    <button type="submit" class="btn-primary" [disabled]="saving">
+      {{ saving ? 'Saving...' : (isEditMode ? 'Update Book' : 'Add Book') }}
+    </button>
+    @if (errorMessage) {
+      <p class="error-msg full-width">{{ errorMessage }}</p>
+    }
+  </form>
+</div>

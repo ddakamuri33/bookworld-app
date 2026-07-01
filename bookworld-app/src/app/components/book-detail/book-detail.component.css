@@ -1,0 +1,25 @@
+.back-link { display: inline-block; margin: 20px 0; color: #6b4226; }
+.detail-card {
+  display: flex;
+  gap: 30px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.detail-card img { width: 280px; height: 380px; object-fit: cover; border-radius: 8px; }
+.info { flex: 1; }
+.author { color: #666; }
+.category {
+  display: inline-block;
+  background: #f0e9df;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #6b4226;
+  margin: 6px 0;
+}
+.description { line-height: 1.6; margin: 14px 0; }
+.in-stock { color: #2e7d32; }
+.out-stock { color: #b83b3b; }
+.added-msg { margin-left: 12px; color: #2e7d32; font-weight: bold; }

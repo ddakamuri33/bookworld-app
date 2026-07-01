@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="header-row">
+    <h2>Admin — Book Inventory</h2>
+    <a routerLink="/admin/add" class="btn-primary">+ Add New Book</a>
+  </div>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Cover</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (book of books(); track book.id) {
+        <tr>
+          <td><img [src]="book.imageUrl" [alt]="book.title" /></td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.category }}</td>
+          <td>₹{{ book.price }}</td>
+          <td>{{ book.stock }}</td>
+          <td class="actions">
+            <a [routerLink]="['/admin/edit', book.id]" class="btn-secondary">Edit</a>
+            <button class="btn-danger" (click)="deleteBook(book.id, book.title)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

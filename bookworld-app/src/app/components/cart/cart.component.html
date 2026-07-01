@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Your Cart</h2>
+
+  @if (cartService.items().length === 0) {
+    <p class="empty">Your cart is empty. <a routerLink="/">Browse books</a>.</p>
+  } @else {
+    <div class="cart-list">
+      @for (item of cartService.items(); track item.book.id) {
+        <div class="cart-row">
+          <img [src]="item.book.imageUrl" [alt]="item.book.title" />
+          <div class="row-info">
+            <h4>{{ item.book.title }}</h4>
+            <p class="author">by {{ item.book.author }}</p>
+            <p class="price">₹{{ item.book.price }}</p>
+          </div>
+          <div class="qty-controls">
+            <button class="btn-secondary" (click)="decrease(item.book.id)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button class="btn-secondary" (click)="increase(item.book.id)">+</button>
+          </div>
+          <div class="subtotal">₹{{ item.book.price * item.quantity }}</div>
+          <button class="btn-danger" (click)="remove(item.book.id)">Remove</button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <h3>Total: ₹{{ cartService.totalAmount() }}</h3>
+      <a routerLink="/checkout" class="btn-primary checkout-btn">Proceed to Checkout</a>
+    </div>
+  }
+</div>

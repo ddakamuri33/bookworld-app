@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <a routerLink="/" class="brand">📚 BookWorld</a>
+  <div class="links">
+    <a routerLink="/">Books</a>
+    <a routerLink="/orders">My Orders</a>
+    <a routerLink="/admin">Admin</a>
+    <a routerLink="/cart" class="cart-link">
+      🛒 Cart
+      @if (cartService.totalCount() > 0) {
+        <span class="badge">{{ cartService.totalCount() }}</span>
+      }
+    </a>
+  </div>
+</nav>

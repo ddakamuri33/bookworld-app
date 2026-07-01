@@ -1,0 +1,31 @@
+<div class="container">
+  <a routerLink="/" class="back-link">← Back to Books</a>
+
+  @if (book) {
+    <div class="detail-card">
+      <img [src]="book.imageUrl" [alt]="book.title" />
+      <div class="info">
+        <h2>{{ book.title }}</h2>
+        <p class="author">by {{ book.author }}</p>
+        <span class="category">{{ book.category }}</span>
+        <p class="description">{{ book.description }}</p>
+        <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+        <p><strong>Price:</strong> ₹{{ book.price }}</p>
+        @if (book.stock > 0) {
+          <p class="in-stock"><strong>In Stock:</strong> {{ book.stock }} copies</p>
+        } @else {
+          <p class="out-stock"><strong>Out of Stock</strong></p>
+        }
+
+        <button class="btn-primary" [disabled]="book.stock === 0" (click)="addToCart()">
+          Add to Cart
+        </button>
+        @if (added) {
+          <span class="added-msg">Added to cart!</span>
+        }
+      </div>
+    </div>
+  } @else {
+    <p>Book not found.</p>
+  }
+</div>

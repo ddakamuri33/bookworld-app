@@ -1,0 +1,7 @@
+INSERT INTO books (id, title, author, category, price, description, publisher, image_url, stock) VALUES
+(1, 'The Silent Forest', 'Elena Marsh', 'Fiction', 349, 'A haunting tale of a village on the edge of an ancient forest, and the secrets it keeps.', 'Willowbrook Press', 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400', 12),
+(2, 'Atoms & Algorithms', 'Dr. Raj Kapoor', 'Science', 599, 'An accessible journey through modern physics and the computation that powers it.', 'TechMind Publishing', 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400', 8),
+(3, 'The Founders Dilemma', 'Sarah Whitfield', 'Business', 449, 'Lessons from startup founders on navigating growth, equity, and hard decisions.', 'Harborline Books', 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400', 20),
+(4, 'Whispers of Old Delhi', 'Anjali Mehta', 'History', 299, 'A vivid exploration of the alleys, food, and forgotten stories of Old Delhi.', 'Peacock Publications', 'https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400', 15),
+(5, 'Learning Java the Practical Way', 'Mark Devereux', 'Technology', 699, 'A hands-on guide to Java, Spring Boot, and building real-world backend systems.', 'CodeCraft Press', 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400', 25),
+(6, 'The Last Voyage', 'Elena Marsh', 'Fiction', 399, 'A gripping adventure across storm-battered seas in search of a lost island.', 'Willowbrook Press', 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400', 0);
